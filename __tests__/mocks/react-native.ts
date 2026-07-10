@@ -1,4 +1,9 @@
-export const Platform = { OS: "ios" };
+export const Platform = {
+  OS: "ios" as string,
+  __set(os: string) {
+    Platform.OS = os;
+  },
+};
 
 type Listener = (state: string) => void;
 const listeners = new Set<Listener>();

@@ -1,6 +1,22 @@
-export const __module = {
+export const __module: {
+  getInstalledWidgets: jest.Mock<
+    Promise<
+      { kind: string; family: string; widthDp?: number; heightDp?: number }[]
+    >,
+    []
+  >;
+  suspendApp: jest.Mock<void, []>;
+  isPinSupported?: jest.Mock<boolean, []>;
+  requestPinWidget?: jest.Mock<Promise<boolean>, [string]>;
+} = {
   getInstalledWidgets: jest.fn(
-    async () => [] as { kind: string; family: string }[]
+    async () =>
+      [] as {
+        kind: string;
+        family: string;
+        widthDp?: number;
+        heightDp?: number;
+      }[]
   ),
   suspendApp: jest.fn(),
 };
