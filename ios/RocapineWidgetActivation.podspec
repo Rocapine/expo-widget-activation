@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name           = 'RocapineWidgetActivation'
-  s.version        = '0.1.0'
+  s.version        = '0.2.0'
   s.summary        = 'Read WidgetKit configurations and suspend the app'
   s.description    = 'Expo module exposing WidgetCenter.getCurrentConfigurations and an app-suspend helper for widget activation flows'
   s.author         = 'Rocapine'

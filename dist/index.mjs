@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { AppState, Platform } from "react-native";
 import { requireNativeModule } from "expo-modules-core";
 var widgetCenterModule = null;
-if (Platform.OS === "ios") {
+if (Platform.OS === "ios" || Platform.OS === "android") {
   try {
     widgetCenterModule = requireNativeModule("WidgetCenter");
   } catch {
@@ -23,6 +23,24 @@ function suspendApp() {
 }
 function isWidgetInstalled(widgets, kind) {
   return widgets.some((widget) => widget.kind === kind);
+}
+function isPinSupported() {
+  if (Platform.OS !== "android" || !widgetCenterModule?.isPinSupported)
+    return false;
+  try {
+    return widgetCenterModule.isPinSupported();
+  } catch {
+    return false;
+  }
+}
+async function requestPinWidget(kind) {
+  if (Platform.OS !== "android" || !widgetCenterModule?.requestPinWidget)
+    return false;
+  try {
+    return await widgetCenterModule.requestPinWidget(kind);
+  } catch {
+    return false;
+  }
 }
 function useWidgetDetection({
   enabled,
@@ -54,7 +72,9 @@ function useWidgetDetection({
 }
 export {
   getInstalledWidgets,
+  isPinSupported,
   isWidgetInstalled,
+  requestPinWidget,
   suspendApp,
   useWidgetDetection
 };

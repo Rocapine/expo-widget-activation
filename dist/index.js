@@ -21,7 +21,9 @@ var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: tru
 var index_exports = {};
 __export(index_exports, {
   getInstalledWidgets: () => getInstalledWidgets,
+  isPinSupported: () => isPinSupported,
   isWidgetInstalled: () => isWidgetInstalled,
+  requestPinWidget: () => requestPinWidget,
   suspendApp: () => suspendApp,
   useWidgetDetection: () => useWidgetDetection
 });
@@ -30,7 +32,7 @@ var import_react = require("react");
 var import_react_native = require("react-native");
 var import_expo_modules_core = require("expo-modules-core");
 var widgetCenterModule = null;
-if (import_react_native.Platform.OS === "ios") {
+if (import_react_native.Platform.OS === "ios" || import_react_native.Platform.OS === "android") {
   try {
     widgetCenterModule = (0, import_expo_modules_core.requireNativeModule)("WidgetCenter");
   } catch {
@@ -50,6 +52,24 @@ function suspendApp() {
 }
 function isWidgetInstalled(widgets, kind) {
   return widgets.some((widget) => widget.kind === kind);
+}
+function isPinSupported() {
+  if (import_react_native.Platform.OS !== "android" || !widgetCenterModule?.isPinSupported)
+    return false;
+  try {
+    return widgetCenterModule.isPinSupported();
+  } catch {
+    return false;
+  }
+}
+async function requestPinWidget(kind) {
+  if (import_react_native.Platform.OS !== "android" || !widgetCenterModule?.requestPinWidget)
+    return false;
+  try {
+    return await widgetCenterModule.requestPinWidget(kind);
+  } catch {
+    return false;
+  }
 }
 function useWidgetDetection({
   enabled,
@@ -82,7 +102,9 @@ function useWidgetDetection({
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   getInstalledWidgets,
+  isPinSupported,
   isWidgetInstalled,
+  requestPinWidget,
   suspendApp,
   useWidgetDetection
 });
