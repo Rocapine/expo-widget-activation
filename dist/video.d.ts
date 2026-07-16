@@ -1,4 +1,5 @@
 import * as react from 'react';
+import { VideoContentFit } from 'expo-video';
 import { StyleProp, ViewStyle } from 'react-native';
 
 /** Playback position mapped over the played range [initialTime, duration] to 0..1, clamped. */
@@ -13,6 +14,11 @@ interface TutorialVideoProps {
     /** Playback speed multiplier (default 1). */
     playbackRate?: number;
     pipEnabled?: boolean;
+    /**
+     * How the video fills the view, forwarded to `VideoView`'s `contentFit`.
+     * Defaults to `"cover"` (fill the frame, cropping any overflow).
+     */
+    contentFit?: VideoContentFit;
     /** Loop playback. Mutually exclusive with onEnded (a looping video never completes). */
     loop?: boolean;
     style?: StyleProp<ViewStyle>;
