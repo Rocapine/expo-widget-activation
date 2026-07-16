@@ -39,7 +39,6 @@
   },
   "peerDependencies": {
     "expo": "*",
-    "expo-modules-core": "*",
     "expo-video": "*",
     "react": "*",
     "react-native": "*"
