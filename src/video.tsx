@@ -1,5 +1,5 @@
 import { useEventListener } from "expo";
-import { useVideoPlayer, VideoView } from "expo-video";
+import { useVideoPlayer, VideoView, type VideoContentFit } from "expo-video";
 import { forwardRef, useImperativeHandle, useRef } from "react";
 import type { StyleProp, ViewStyle } from "react-native";
 
@@ -25,6 +25,11 @@ export interface TutorialVideoProps {
   /** Playback speed multiplier (default 1). */
   playbackRate?: number;
   pipEnabled?: boolean;
+  /**
+   * How the video fills the view, forwarded to `VideoView`'s `contentFit`.
+   * Defaults to `"cover"` (fill the frame, cropping any overflow).
+   */
+  contentFit?: VideoContentFit;
   /** Loop playback. Mutually exclusive with onEnded (a looping video never completes). */
   loop?: boolean;
   style?: StyleProp<ViewStyle>;
@@ -50,6 +55,7 @@ export const TutorialVideo = forwardRef<
     initialTime,
     playbackRate = 1,
     pipEnabled = false,
+    contentFit = "cover",
     loop = false,
     style,
     onProgress,
@@ -107,7 +113,7 @@ export const TutorialVideo = forwardRef<
       ref={videoViewRef}
       player={player}
       nativeControls={false}
-      contentFit="cover"
+      contentFit={contentFit}
       allowsPictureInPicture={pipEnabled}
       startsPictureInPictureAutomatically={pipEnabled}
       allowsVideoFrameAnalysis={false}
