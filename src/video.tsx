@@ -16,6 +16,7 @@ export function videoProgress(
 
 export interface TutorialVideoHandle {
   startPictureInPicture: () => Promise<void>;
+  stopPictureInPicture: () => Promise<void>;
 }
 
 export interface TutorialVideoProps {
@@ -101,6 +102,13 @@ export const TutorialVideo = forwardRef<
           await videoViewRef.current?.startPictureInPicture();
         } catch {
           // PiP unavailable (device/setting): the flow continues without it.
+        }
+      },
+      stopPictureInPicture: async () => {
+        try {
+          await videoViewRef.current?.stopPictureInPicture();
+        } catch {
+          // PiP not active / already stopping: nothing to do.
         }
       },
     }),

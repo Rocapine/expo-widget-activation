@@ -6,6 +6,7 @@ import { StyleProp, ViewStyle } from 'react-native';
 declare function videoProgress(currentTime: number, initialTime: number, duration: number): number;
 interface TutorialVideoHandle {
     startPictureInPicture: () => Promise<void>;
+    stopPictureInPicture: () => Promise<void>;
 }
 interface TutorialVideoProps {
     source: number;

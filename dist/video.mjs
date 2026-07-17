@@ -47,6 +47,12 @@ var TutorialVideo = forwardRef(function TutorialVideo2({
           await videoViewRef.current?.startPictureInPicture();
         } catch {
         }
+      },
+      stopPictureInPicture: async () => {
+        try {
+          await videoViewRef.current?.stopPictureInPicture();
+        } catch {
+        }
       }
     }),
     []
