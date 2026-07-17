@@ -72,6 +72,12 @@ var TutorialVideo = (0, import_react.forwardRef)(function TutorialVideo2({
           await videoViewRef.current?.startPictureInPicture();
         } catch {
         }
+      },
+      stopPictureInPicture: async () => {
+        try {
+          await videoViewRef.current?.stopPictureInPicture();
+        } catch {
+        }
       }
     }),
     []
