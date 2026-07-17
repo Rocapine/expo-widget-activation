@@ -1,6 +1,6 @@
 {
   "name": "@rocapine/expo-widget-activation",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Widget activation toolkit for Expo apps: WidgetKit installed-widget detection, app suspend, foreground detection hook, and a muted looping tutorial video player with PiP.",
   "license": "UNLICENSED",
   "repository": {
